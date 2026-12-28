@@ -1,7 +1,8 @@
 :root {
   --ferro: #14181d;
+  --mare2: #3da0ab;
   --casco: #2a3139;
-  --giz: #f3f0e8;
+  --giz: #f2e8d1;
   --brasa: #ff5b1f;
   --mare: #4fb3bf;
   --nevoa: #9aa5ad;
@@ -40,7 +41,7 @@ button {
   max-width: 480px;
   margin: 0 auto;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 20px
-    calc(96px + env(safe-area-inset-bottom, 0px));
+    calc(120px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -69,7 +70,7 @@ h1 {
 }
 .tile {
   background: var(--casco);
-  border-radius: 24px;
+  border-radius: 28px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -137,7 +138,7 @@ h1 {
 .card {
   background: var(--giz);
   color: var(--ferro);
-  border-radius: 24px;
+  border-radius: 28px;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -370,34 +371,79 @@ nav {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: var(--ferro);
-  border-top: 1px solid var(--casco);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
   display: flex;
-  max-width: 480px;
-  margin: 0 auto;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
 }
-nav button {
-  flex: 1;
-  height: 64px;
+nav::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(96px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(rgba(20, 24, 29, 0), var(--ferro) 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+.pillnav {
+  pointer-events: auto;
+  display: flex;
+  gap: 2px;
+  background: #222930;
+  border: 1px solid #333c46;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+.nb {
+  height: 48px;
+  min-width: 48px;
+  border-radius: 999px;
   background: none;
   color: var(--nevoa);
-  font-size: 13px;
-}
-nav button.on {
-  color: var(--brasa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 14px;
   font-weight: 700;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.nb svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.nb.on {
+  background: var(--brasa);
+  color: var(--ferro);
+  padding: 0 16px;
 }
 .empty {
   color: var(--nevoa);
   line-height: 1.5;
   margin: 0;
 }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--ferro);
+  z-index: 30;
+}
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   background: var(--brasa);
   color: var(--ferro);
@@ -407,6 +453,6 @@ nav button.on {
   border-radius: 999px;
   max-width: 90%;
   text-align: center;
-  z-index: 20;
+  z-index: 35;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
