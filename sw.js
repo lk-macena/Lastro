@@ -1,5 +1,5 @@
 // Service worker do Lastro: guarda o app no aparelho para abrir sem internet.
-const V = "lastro-v4"; // mude este número a cada versão nova do app
+const V = "lastro-v6"; // mude este número a cada versão nova do app
 const FONTS = "lastro-fonts"; // cache separado para as fontes do Google
 const CORE = [
   "./",
